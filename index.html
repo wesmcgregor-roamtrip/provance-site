@@ -18,7 +18,7 @@
 <body>
 <header><div class="wrap">
 <a class="brand" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="7" fill="none" stroke="#1F6F54" stroke-width="2.5"/><path d="M11 16.5l3.5 3.5L21.5 12" fill="none" stroke="#1F6F54" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Provance</a>
-<nav aria-label="Main"><a href="#how">How it works</a><a href="#travel">Travel</a><a href="#plans">Plans</a><a class="cta" href="#beta">Join the beta</a></nav>
+<nav aria-label="Main"><a href="#how">How it works</a><a href="#travel">Travel</a><a href="#plans">Plans</a><a class="cta" href="https://play.google.com/store/apps/details?id=com.roamtrip_mobile.provance">Get it on Google Play</a></nav>
 </div></header>
 
 <main>
@@ -27,8 +27,8 @@
 <p class="eyebrow">Your household's evidence vault</p>
 <h1>Provenance for everything you own.</h1>
 <p class="lede">Scan a room, keep the receipts, and check what your insurance actually covers. When something breaks, gets stolen or needs a claim, Provance hands you an Evidence Pack that's ready to send.</p>
-<div class="btns"><a class="btn dark" href="#beta">Join the Android beta</a><a class="btn ghost" href="#plans">See plans</a></div>
-<p class="small">Android first, iPhone close behind. Made in Adelaide.</p>
+<div class="btns"><a class="btn dark" href="https://play.google.com/store/apps/details?id=com.roamtrip_mobile.provance">Get it on Google Play</a><a class="btn ghost" href="#plans">See plans</a></div>
+<p class="small">On Android now in Australia and New Zealand. iPhone coming soon. Made in Adelaide.</p>
 </div>
 <div class="phone" aria-hidden="true"><div class="shell"><div class="screen app">
 <div class="a-head"><span class="a-word">Provance</span><span class="a-create"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1B4332" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Create Proof</span></div>
@@ -84,15 +84,17 @@
 </section>
 
 <section id="beta" class="beta"><div class="inner">
-<h2>Help us open the doors.</h2>
-<p>Google needs a small group of real testers before Provance can go public on Android. Join the beta, keep the app for two weeks, tell us what breaks. Every tester who stays the full two weeks gets their first year of Household free.</p>
+<h2>Now on Google Play.</h2>
+<p>Provance is available on Android in Australia and New Zealand. It's free to start, with up to 10 records kept on your phone.</p>
+<div class="btns" style="padding-top:0"><a class="btn" href="https://play.google.com/store/apps/details?id=com.roamtrip_mobile.provance">Get it on Google Play</a></div>
+<p>On an iPhone? That version is with Apple for review. Leave your email and we'll tell you when it's out.</p>
 <form id="beta-form" novalidate>
-<label class="vh" for="email">Your Google account email</label>
-<input id="email" name="email" type="email" required autocomplete="email" placeholder="Your Google account email (the one on your Android phone)">
-<button class="btn" type="submit">Become a tester</button>
+<label class="vh" for="email">Your email</label>
+<input id="email" name="email" type="email" required autocomplete="email" placeholder="Your email">
+<button class="btn" type="submit">Tell me when it's out</button>
 <p id="msg" role="status" aria-live="polite"></p>
 </form>
-<p class="small">We'll only use your email to invite you to the beta. You'll need an Android phone.</p>
+<p class="small">We'll only use your email to tell you when Provance is on the App Store.</p>
 </div></section>
 </main>
 
@@ -111,9 +113,9 @@
     var email=input.value.trim();
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.textContent='That email doesn’t look right. Try again?';input.focus();return;}
     btn.disabled=true;msg.textContent='Signing you up…';
-    fetch(URL,{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({email:email,platform:'android'})})
+    fetch(URL,{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({email:email,platform:'iphone'})})
       .then(function(r){
-        if(r.ok||r.status===409){form.reset();msg.textContent='You’re on the list. Watch your inbox for the invite from Google Play.';}
+        if(r.ok||r.status===409){form.reset();msg.textContent='You’re on the list. We’ll email you when it’s on the App Store.';}
         else{msg.textContent='Something went wrong. Email support@provance.online and we’ll add you.';}
       })
       .catch(function(){msg.textContent='No connection. Check your internet and try again.';})
